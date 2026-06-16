@@ -1,0 +1,409 @@
+:root {
+  color-scheme: light;
+  --text: #191919;
+  --muted: #666;
+  --line: #ddd;
+  --soft: #f7f7f7;
+  --accent: #2d5f55;
+  --accent-soft: #eaf3f0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+body.wiki-page {
+  display: block;
+  background: var(--soft);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.sidebar {
+  border-right: 1px solid var(--line);
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  background: var(--soft);
+}
+
+.brand {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 22px;
+}
+
+.brand strong {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.brand span,
+.eyebrow,
+.search span,
+.meta-label,
+.block-type {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.search {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.page-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-button {
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: #fff;
+  border-color: var(--line);
+}
+
+.content {
+  width: min(1040px, 100%);
+  padding: 32px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 760px;
+  margin-bottom: 0;
+}
+
+.button,
+.copy {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 9px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:hover,
+.copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 0;
+}
+
+.section-nav a {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 7px 10px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.wiki-shell {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 46px;
+}
+
+.wiki-header {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 26px;
+  margin-bottom: 16px;
+}
+
+.wiki-back {
+  display: inline-flex;
+  color: var(--accent);
+  margin-bottom: 18px;
+  text-decoration: none;
+}
+
+.wiki-kicker {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.wiki-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.wiki-header nav a {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 7px 10px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.wiki-main {
+  display: grid;
+  gap: 14px;
+}
+
+.wiki-main section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.wiki-main h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.wiki-main p,
+.wiki-main li {
+  line-height: 1.55;
+}
+
+.wiki-main ul,
+.wiki-main ol {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+
+.wiki-main li {
+  margin-bottom: 7px;
+}
+
+.wiki-main p:last-child,
+.wiki-main ul:last-child,
+.wiki-main ol:last-child {
+  margin-bottom: 0;
+}
+
+.wiki-main strong {
+  color: var(--accent);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.meta-card,
+.copy-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.meta-card {
+  padding: 14px;
+}
+
+.meta-card p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+.blocks {
+  display: grid;
+  gap: 14px;
+}
+
+.copy-block {
+  padding: 18px;
+}
+
+.block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.block-title {
+  display: grid;
+  gap: 4px;
+}
+
+.block-title h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.block-body {
+  line-height: 1.55;
+}
+
+.block-body p:last-child,
+.block-body ul:last-child,
+.block-body ol:last-child {
+  margin-bottom: 0;
+}
+
+.block-body ul,
+.block-body ol {
+  padding-left: 22px;
+}
+
+.block-body li {
+  margin-bottom: 7px;
+}
+
+.block-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.block-body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.script {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+.script p {
+  margin-bottom: 8px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #111;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .content {
+    padding: 22px;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-shell {
+    width: min(100% - 28px, 1040px);
+    padding-top: 14px;
+  }
+
+  .wiki-header,
+  .wiki-main section {
+    padding: 18px;
+  }
+}

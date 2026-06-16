@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRANA: тексты страниц</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>PRANA</strong>
+        <span>документация страниц</span>
+      </div>
+      <label class="search">
+        <span>Поиск</span>
+        <input id="search" type="search" placeholder="страница, блок, текст" />
+      </label>
+      <nav id="pageNav" class="page-nav" aria-label="Страницы"></nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Готовые тексты для сайта</p>
+          <h1 id="pageTitle"></h1>
+          <p id="pageLead" class="lead"></p>
+        </div>
+        <button id="copyPage" class="button" type="button">Копировать страницу</button>
+      </header>
+
+      <nav id="sectionNav" class="section-nav" aria-label="Разделы страницы"></nav>
+      <div id="pageMeta" class="meta-grid"></div>
+      <section id="blocks" class="blocks"></section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Скопировано</div>
+    <script src="./data/main-pages.js"></script>
+    <script src="./data/scenario-pages.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
