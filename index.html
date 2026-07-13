@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ПРАНА — материалы для сайта</title>
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --paper: #fffaf3;
+      --paper-2: #fbf3e8;
+      --text: #2d241b;
+      --muted: #786c60;
+      --line: #e3d4c2;
+      --accent: #876743;
+      --accent-2: #b18a5e;
+      --accent-soft: #eee0cf;
+      --slot: #e8dccb;
+      --ok: #6e7b55;
+      --shadow: 0 18px 50px rgba(62, 44, 25, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top left, #fff8ef 0, var(--bg) 36%, #efe2d0 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 90px;
+    }
+
+    .top {
+      padding: 34px 28px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 243, .92);
+      border-radius: 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .top h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(34px, 5.5vw, 62px);
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -.02em;
+    }
+
+    .top p {
+      margin: 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: #4a3927;
+      font-size: 14px;
+    }
+
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 250, 243, 0.94);
+      backdrop-filter: blur(12px);
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(60, 42, 24, .07);
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: #fffaf3;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: .18s ease;
+    }
+
+    .tab:hover { border-color: var(--accent-2); }
+
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .page {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 250, 243, .96);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .page.active { display: block; }
+
+    .page-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 30px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #fffaf3 0%, #f4e7d6 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h2, h3, h4 { color: var(--text); }
+
+    .page-head h2 {
+      margin: 0 0 16px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.06;
+      font-weight: 400;
+      letter-spacing: -.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: #4a3d31;
+      font-size: 20px;
+      line-height: 1.62;
+    }
+
+    .image-slot {
+      min-height: 300px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(45, 36, 27, .05), rgba(45, 36, 27, .22)),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.75), transparent 36%),
+        linear-gradient(135deg, #dac5aa, #f2e5d4 45%, #b59a78);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 22px;
+    }
+
+    .image-slot::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255,255,255,.36);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .image-note {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 250, 243, .84);
+      color: #4a3927;
+      font-size: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .content {
+      padding: 28px 30px 34px;
+    }
+
+    .page-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      border-radius: 18px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+
+    .page-tools strong { font-size: 15px; }
+
+    .copy-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .block {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fffaf3;
+      padding: 20px;
+      position: relative;
+    }
+
+    .block.wide { grid-column: 1 / -1; }
+
+    .block h3 {
+      margin: 0 0 12px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 28px;
+      line-height: 1.16;
+      font-weight: 400;
+    }
+
+    .block h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .copy-source p { margin: 0 0 12px; }
+    .copy-source p:last-child { margin-bottom: 0; }
+    .copy-source ul, .copy-source ol { margin: 0 0 0 18px; padding: 0; }
+    .copy-source li { margin: 0 0 8px; }
+    .copy-source code {
+      display: inline-block;
+      max-width: 100%;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fffdf8;
+      color: #5a422b;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: .92em;
+      overflow-wrap: anywhere;
+    }
+
+    .state-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .state-meta li {
+      margin: 0;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fffdf8;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .block .copy-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      opacity: .7;
+    }
+
+    .block:hover .copy-btn { opacity: 1; }
+
+    .block .copy-btn.html-copy-btn {
+      position: static;
+      opacity: 1;
+      margin: 0 0 14px;
+    }
+
+    .timeline {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      border-radius: 16px;
+    }
+
+    .time-year {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .person {
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .person h4 {
+      margin: 0 0 7px;
+      color: var(--text);
+      text-transform: none;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .role {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quote {
+      border-left: 3px solid var(--accent-2);
+      padding-left: 16px;
+      color: #493a2c;
+      font-size: 19px;
+      line-height: 1.62;
+    }
+
+    .cta-strip {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, var(--accent-soft), #fffaf3);
+    }
+
+    .cta-strip h3 {
+      margin: 0 0 10px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .small-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .copied {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #2d241b;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+      z-index: 100;
+      font-size: 14px;
+    }
+
+    .copied.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .page-head { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .layout { padding: 18px 12px 70px; }
+      .top, .page-head, .content { padding: 22px 16px; }
+      .team { grid-template-columns: 1fr; }
+      .time-item { grid-template-columns: 1fr; }
+      .block .copy-btn { position: static; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout" id="top">
+    <header class="top">
+      <p class="eyebrow">ПРАНА · материалы для сайта</p>
+      <h1>Материалы для сайта</h1>
+      <p>Обновленная версия текстов и структур с учетом реальной предыстории бренда: от рукоделия Ксении и первых продаж в соцсетях до Wildberries, команды из четырех человек, сайта как отдельного пространства бренда и выбора украшений по состоянию.</p>
+      <div class="notice">Формулировки сделаны для публичного сайта: честно, но без политических подробностей, без внутренней резкости и без ощущения, что кто-то в команде важнее остальных.</div>
+    </header>
+
+    <nav class="tabs" aria-label="Навигация по страницам">
+      <button class="tab active" data-target="brand">О бренде</button>
+      <button class="tab" data-target="team">Наша команда</button>
+      <button class="tab" data-target="values">Наши ценности</button>
+      <button class="tab" data-target="philosophy">Наша философия</button>
+      <button class="tab" data-target="home">Главная</button>
+      <button class="tab" data-target="states">По состоянию</button>
+    </nav>
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="brand" data-page-title="О бренде">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Страница 1</p>
+          <h2>О бренде</h2>
+          <div class="lead copy-source" data-copy-id="brand-hero">
+            <p>ПРАНА выросла не из большого бизнес-плана. Она началась с рук, камней и простого желания делиться тем, что получается по-настоящему живым.</p>
+            <p>Сначала это были браслеты, которые Ксения собирала сама и показывала в соцсетях. Потом появились первые заказы, теплая аудитория, Telegram, маркетплейсы, команда из двух семей и понимание: за украшениями может стоять больше, чем красивая вещь.</p>
+          </div>
+        </div>
+        <div class="image-slot">
+          <div class="image-note"><strong>Место для фото:</strong> браслет из натуральных камней, упаковка, открытка, сухоцветы, мягкий дневной свет. Смысл — «история началась с рук и материала».</div>
+        </div>
+      </div>
+
+      <div class="content page-copy-root">
+        <div class="page-tools">
+          <strong>Копирование текста страницы</strong>
+          <button class="copy-btn" data-copy-page="brand">Скопировать весь текст страницы</button>
+        </div>
+
+        <div class="grid">
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Как все началось</h3>
+            <div class="copy-source">
+              <p>До ПРАНЫ была простая человеческая история. Ксения занималась рукоделием, пробовала разные материалы и однажды познакомилась с украшениями из натуральных камней. В этом оказалось что-то очень точное: живой материал, ручная сборка, возможность собрать вещь не просто «под образ», а под настроение, состояние, человека.</p>
+              <p>Мы решили, что этим стоит делиться. Тогда основным местом общения была социальная сеть, где можно было показывать процесс, рассказывать о камнях, получать живые реакции. Аудитория появилась быстро — не холодная и случайная, а теплая, внимательная, отзывчивая. Люди начали писать, задавать вопросы и заказывать украшения для себя и в подарок.</p>
+              <p>Так родилось первое ощущение бренда: не как магазина с витриной, а как живого дела, в котором есть руки, голос, доверие и связь с людьми.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Когда привычный путь изменился</h3>
+            <div class="copy-source">
+              <p>В какой-то момент внешние обстоятельства изменили привычные каналы общения и продаж. То, что еще недавно казалось стабильным, стало менее надежным. Для Ксении и нашей семьи это было не просто «изменение площадки» — это была важная часть семейного дохода и дело, в которое уже были вложены силы, время и доверие людей.</p>
+              <p>Нужно было решать, как двигаться дальше. Мы не хотели закрывать то, что уже начало жить. Поэтому начали искать новый формат: более устойчивый, понятный и подходящий для роста.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Первый шаг на маркетплейс</h3>
+            <div class="copy-source">
+              <p>В 2023 году мы решили попробовать выйти на Wildberries. Это был не идеальный старт из учебника, а живое решение четырех людей, которые собрались вместе, обсудили детали, посчитали свободные средства двух семей и решили рискнуть.</p>
+              <p>Так появилась первая коллекция, которую внутри мы называли «Удача». В нее вошли браслеты из розового кварца с подвесками в форме клевера, а также несколько украшений с сердечками из гематита и коралла. В то время проект еще проходил этап поиска и первые упаковки выходили под рабочим названием Old Moon.</p>
+              <p>Позже стало ясно: нам нужно имя, которое точнее отражает не только украшения, но и состояние, к которому мы хотим возвращать человека. Так в нашей истории постепенно появилось имя ПРАНА.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>От товара к бренду</h3>
+            <div class="copy-source">
+              <p>Маркетплейс дал нам практику, скорость и понимание спроса. Мы учились фотографировать, оформлять карточки, считать поставки, работать с отзывами, следить за качеством, думать о цене, упаковке и логистике. Постепенно ПРАНА стала для нас не только творческим делом, но и способом сохранять устойчивость для двух семей.</p>
+              <p>Но у маркетплейса есть свои рамки. Там сложно говорить глубже. Там покупатель часто видит прежде всего цену, рейтинг, фото и срок доставки. А мы все больше понимали, что за ПРАНОЙ стоит не только ассортимент, но и язык, состояние, философия, визуальная тишина, забота о человеке и желание вернуть его к себе через простые предметы.</p>
+              <p>Поэтому сайт для нас — не просто еще один канал продаж. Это место, где ПРАНА может звучать своим голосом.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Почему мы создаем сайт</h3>
+            <div class="copy-source">
+              <p>Мы хотим, чтобы выбор украшения был спокойнее и глубже. Не только «какой браслет купить», а «что сейчас мне ближе», «какое состояние я хочу поддержать», «какой подарок будет уместным», «что я хочу сказать человеку через эту вещь».</p>
+              <p>На сайте мы можем собрать полный путь: от первого знакомства с брендом до выбора украшения, подарочной упаковки, ухода, историй о камнях, статей, практик и диалога с теми, кому близка наша идея.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Что такое ПРАНА сегодня</h3>
+            <div class="copy-source">
+              <p>Сегодня ПРАНА — это бренд украшений из натуральных камней, который вырос из ручной работы, семейного участия и живого поиска.</p>
+              <p>Мы не обещаем, что камни изменят жизнь за человека. Но верим, что вещь, к которой прикасаешься каждый день, может стать личным напоминанием: замедлиться, выдохнуть, выбрать себя, почувствовать опору, близость или ясность.</p>
+              <p>Для нас украшение — это не магическое обещание. Это красивый и тактильный якорь состояния.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Короткая версия для верхнего блока страницы</h3>
+            <div class="copy-source quote">
+              <p>ПРАНА началась с рукоделия, натуральных камней и первых заказов от теплой аудитории в соцсетях. Потом были Telegram, Wildberries, первая коллекция, команда из четырех человек и долгий поиск собственного языка. Сегодня мы создаем сайт, чтобы говорить с вами не только о покупке, но и о состоянии, смысле, заботе и возвращении к себе.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip copy-source">
+          <span class="small-label">CTA для страницы</span>
+          <h3>Продолжить знакомство с ПРАНОЙ</h3>
+          <p>Посмотрите наши украшения, познакомьтесь с командой или начните выбор с состояния, которое сейчас ближе всего.</p>
+          <p><strong>Кнопки:</strong> Смотреть украшения · Познакомиться с командой · Выбрать по состоянию</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="team" data-page-title="Наша команда">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Страница 2</p>
+          <h2>Наша команда</h2>
+          <div class="lead copy-source" data-copy-id="team-hero">
+            <p>ПРАНА создается четырьмя людьми. Мы не пришли в бренд как готовая команда с идеальной схемой. Мы стали командой в процессе: через дружбу, семейные разговоры, первые риски, ошибки, решения и общее желание сделать дело живым.</p>
+            <p>У каждого из нас своя роль, но ПРАНА держится не на одной функции. Она держится на сочетании рук, смысла, визуального языка, анализа, финансовой устойчивости и доверия друг к другу.</p>
+          </div>
+        </div>
+        <div class="image-slot">
+          <div class="image-note"><strong>Место для фото:</strong> не постановочный портрет людей, а стол команды: чай, ноутбук, блокнот, образцы камней, упаковка, камера. Смысл — «мы собираем бренд вместе».</div>
+        </div>
+      </div>
+
+      <div class="content page-copy-root">
+        <div class="page-tools">
+          <strong>Копирование текста страницы</strong>
+          <button class="copy-btn" data-copy-page="team">Скопировать весь текст страницы</button>
+        </div>
+
+        <div class="grid">
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Мы не делаем вид, что все началось идеально</h3>
+            <div class="copy-source">
+              <p>ПРАНА не появилась как безупречный проект с готовой стратегией, большим бюджетом и заранее расписанной философией. Она выросла из обычной жизни: из рукоделия, семейных забот, необходимости искать устойчивость, желания пробовать и веры в то, что маленькое дело может стать чем-то большим.</p>
+              <p>В этом для нас есть ценность. Мы не хотим строить образ недосягаемой команды, которая говорит с людьми сверху. Мы сами проходили путь сомнений, бытовых решений, ограничений, первых ошибок и постепенного взросления. Поэтому нам близки люди, которые тоже ищут опору, красоту, спокойствие и свой способ вернуться к себе.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Основатели</h3>
+            <div class="team copy-source">
+              <div class="person">
+                <h4>Ксения</h4>
+                <p class="role">сооснователь, продукт, финансы, поставщики, процессы</p>
+                <p>Ксения первой пришла к украшениям из натуральных камней через рукоделие. Именно с ее работ начались первые заказы, первые клиенты и первое доверие к будущему бренду. Сегодня она отвечает за финансовую устойчивость, поставщиков, материалы, упаковку и множество решений, без которых красивое дело не стало бы реальным бизнесом.</p>
+              </div>
+              <div class="person">
+                <h4>Роман</h4>
+                <p class="role">сооснователь, смысл, дизайн, сайт, внутренние инструменты</p>
+                <p>Роман отвечает за идею, визуальный язык, сайт, дизайн и внутреннюю систему, которая помогает производству и команде работать точнее. Его роль — не дать ПРАНЕ стать только коммерческим продуктом. Он удерживает направление, в котором украшение остается не просто товаром, а способом говорить о состоянии, внимании и возвращении к себе.</p>
+              </div>
+              <div class="person">
+                <h4>Ирина</h4>
+                <p class="role">сооснователь, фотограф, визуальная атмосфера бренда</p>
+                <p>Ирина стала тем человеком, через которого ПРАНА начала выглядеть как цельный бренд. Ее фотографии помогают передать фактуру камней, мягкость света, настроение коллекций и ощущение бережности. Для нас фото — это не просто картинка для продажи, а первый контакт человека с украшением.</p>
+              </div>
+              <div class="person">
+                <h4>Антон</h4>
+                <p class="role">сооснователь, аналитика, тексты, маркетплейсы, отзывы</p>
+                <p>Антон принес в проект системность: расчеты, аналитику, описания, SEO-тексты, работу с отзывами и понимание того, как товар живет на маркетплейсе. Его вклад помогает ПРАНЕ не терять связь с реальностью: видеть цифры, слышать покупателей, принимать решения не только на вдохновении, но и на данных.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Как мы собрались</h3>
+            <div class="copy-source">
+              <p>Когда стало ясно, что проекту нужен новый путь, Ксения предложила Ирине попробовать выйти на маркетплейс вместе. Ирина рассказала об этом Антону. Роман, который познакомил девочек, уже был внутри идеи и видел в бренде больше, чем просто продажу украшений.</p>
+              <p>Мы собрались вчетвером, пили чай, обсуждали детали, считали возможности и решили пробовать. Так начался этап, где ПРАНА стала не только личным делом Ксении, а общим проектом двух семей.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Почему это важно для бренда</h3>
+            <div class="copy-source">
+              <p>В ПРАНЕ нет одной роли, которая важнее всех остальных. Украшение не появляется только из идеи, только из камня, только из фотографии или только из таблицы. Оно проходит путь: материал, сборка, бюджет, поставка, упаковка, фото, описание, карточка, отзыв, повторный заказ, новый смысл.</p>
+              <p>Наша команда держит этот путь целиком. Поэтому ПРАНА ощущается живой: в ней есть и творчество, и расчет, и рука, и взгляд, и смысл.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Что нас объединяет</h3>
+            <div class="copy-source">
+              <p>Мы разные по темпераменту, задачам и способу мышления. Но нас объединяет желание делать бренд, в котором нет искусственного пафоса. Нам важно, чтобы красота была понятной, смыслы — человеческими, сервис — спокойным, а каждое украшение проходило через внимательные руки.</p>
+              <p>Мы не хотим продавать человеку иллюзию. Мы хотим предложить ему предмет, который может стать личным знаком: о выборе, заботе, мягкости, устойчивости, благодарности или новом этапе.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Короткая версия для верхнего блока страницы</h3>
+            <div class="copy-source quote">
+              <p>ПРАНА — это команда из четырех человек, которые пришли к бренду через обычную жизнь, дружбу, семейные решения и желание сделать маленькое дело устойчивым. Ксения принесла ручную работу и первую аудиторию, Роман — смысл, дизайн и направление, Ирина — визуальную атмосферу, Антон — системность, аналитику и тексты. Вместе мы собираем бренд, в котором красота, честность и внимание важны не меньше продаж.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip copy-source">
+          <span class="small-label">CTA для страницы</span>
+          <h3>Познакомиться с тем, что мы создаем</h3>
+          <p>За каждым украшением стоят не только камни, но и люди: те, кто выбирает материалы, собирает, фотографирует, считает, пишет и ищет точные смыслы.</p>
+          <p><strong>Кнопки:</strong> Смотреть коллекции · Читать о ценностях · Перейти в журнал</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="values" data-page-title="Наши ценности">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Страница 3</p>
+          <h2>Наши ценности</h2>
+          <div class="lead copy-source" data-copy-id="values-hero">
+            <p>Мы строим ПРАНУ вокруг простых вещей: честности, тактильной красоты, спокойного выбора, уважения к человеку и внимательного отношения к материалу.</p>
+            <p>Для нас натуральные камни — не повод обещать невозможное. Это живой материал, через который можно говорить о состоянии, памяти, намерении и личном смысле.</p>
+          </div>
+        </div>
+        <div class="image-slot">
+          <div class="image-note"><strong>Место для фото:</strong> камни крупным планом, браслет в руках, свеча, ткань, природная фактура. Смысл — «материал, честность, прикосновение».</div>
+        </div>
+      </div>
+
+      <div class="content page-copy-root">
+        <div class="page-tools">
+          <strong>Копирование текста страницы</strong>
+          <button class="copy-btn" data-copy-page="values">Скопировать весь текст страницы</button>
+        </div>
+
+        <div class="grid">
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Честность без обесценивания красоты</h3>
+            <div class="copy-source">
+              <p>Мы не обещаем, что украшение решит внутренние вопросы за человека, защитит от всего плохого или гарантированно изменит жизнь. Нам ближе другой подход: честный, спокойный и при этом не лишенный глубины.</p>
+              <p>Украшение может быть красивым. Может быть личным. Может напоминать о важном. Может стать способом отметить состояние или этап. Этого достаточно, чтобы вещь имела смысл без громких обещаний.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Натуральность как живая разница</h3>
+            <div class="copy-source">
+              <p>Натуральные камни не бывают абсолютно одинаковыми. В них есть оттенки, прожилки, переходы цвета, небольшие природные различия. Для нас это не дефект, а часть их характера.</p>
+              <p>Мы показываем украшения так, чтобы человек понимал: он выбирает не безликий идеальный объект, а вещь из живого материала. Именно поэтому каждое изделие может немного отличаться и оставаться своим.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Спокойный выбор вместо давления</h3>
+            <div class="copy-source">
+              <p>Мы не хотим продавать через шум, срочность и тревогу. Нам важно, чтобы человек мог выбрать украшение в своем темпе: по камню, цвету, состоянию, подарочному поводу или простому внутреннему отклику.</p>
+              <p>Если покупатель сомневается, это нормально. Сомнение — не препятствие, а часть честного выбора. Наша задача — помочь разобраться, а не подтолкнуть любой ценой.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Ручное участие</h3>
+            <div class="copy-source">
+              <p>ПРАНА выросла из ручной работы, и это остается важной частью бренда. Даже когда процессов становится больше, мы не хотим терять ощущение участия: в подборе материалов, сборке, упаковке, фотографии, описании и коммуникации с человеком.</p>
+              <p>Украшение проходит через руки до того, как попасть к покупателю. В этом для нас есть уважение к вещи и к тому, кто ее выберет.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Смысл простым языком</h3>
+            <div class="copy-source">
+              <p>Мы верим в глубину, но не хотим усложнять ее ради впечатления. Если говорим о спокойствии, опоре, мягкости, ясности или тепле — говорим человеческим языком.</p>
+              <p>ПРАНА не про наставления и не про «правильную» духовность. Мы не учим человека, как ему жить. Мы предлагаем заметить, что уже происходит внутри, и выбрать вещь, которая может стать мягким напоминанием об этом.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Бережность к человеку</h3>
+            <div class="copy-source">
+              <p>Покупка украшения часто связана с личным состоянием или подарком для важного человека. Поэтому нам важны не только фото и цена, но и понятный размер, упаковка, уход, возможность задать вопрос и спокойное объяснение деталей.</p>
+              <p>Мы хотим, чтобы человек чувствовал: с ним не спорят, его не торопят, его выбор уважают.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Наши принципы в короткой форме</h3>
+            <div class="copy-source">
+              <ul>
+                <li><strong>Просто:</strong> объяснять смысл без сложных терминов.</li>
+                <li><strong>Честно:</strong> не обещать магического результата и не мистифицировать камни.</li>
+                <li><strong>Тактильно:</strong> уважать материал, фактуру, вес, цвет и прикосновение.</li>
+                <li><strong>Спокойно:</strong> не продавать через давление, тревогу и искусственную срочность.</li>
+                <li><strong>Последовательно:</strong> чтобы сайт, упаковка, фото, текст и сервис говорили одним голосом.</li>
+                <li><strong>Живо:</strong> строить бренд вместе с людьми, а не поверх людей.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Короткая версия для верхнего блока страницы</h3>
+            <div class="copy-source quote">
+              <p>Наши ценности — это честность, спокойствие, тактильная красота и уважение к личному выбору. Мы создаем украшения из натуральных камней без магических обещаний и давления. Для нас камень — это живой материал, а украшение — мягкий якорь состояния, который человек наполняет своим смыслом.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip copy-source">
+          <span class="small-label">CTA для страницы</span>
+          <h3>Выбрать украшение по своему состоянию</h3>
+          <p>Начните не с категории, а с вопроса: что сейчас хочется поддержать — спокойствие, опору, заботу, ясность или близость?</p>
+          <p><strong>Кнопки:</strong> Выбрать состояние · Смотреть украшения · Узнать о камнях</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="philosophy" data-page-title="Наша философия">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Страница 4</p>
+          <h2>Наша философия</h2>
+          <div class="lead copy-source" data-copy-id="philosophy-hero">
+            <p>ПРАНА для нас — это не только про украшения. Это про способ мягко возвращаться к себе через простые предметы, прикосновение, внимание и личный смысл.</p>
+            <p>Мы не строим вокруг камней громких обещаний. Мы строим пространство, где красота помогает человеку замедлиться, заметить себя и выбрать то состояние, которое хочется поддержать.</p>
+          </div>
+        </div>
+        <div class="image-slot">
+          <div class="image-note"><strong>Место для фото:</strong> спокойный пейзаж, человек со спины или без лица, руки с браслетом, свет, воздух, горизонт. Смысл — «путь к себе без пафоса».</div>
+        </div>
+      </div>
+
+      <div class="content page-copy-root">
+        <div class="page-tools">
+          <strong>Копирование текста страницы</strong>
+          <button class="copy-btn" data-copy-page="philosophy">Скопировать весь текст страницы</button>
+        </div>
+
+        <div class="grid">
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Украшение как якорь состояния</h3>
+            <div class="copy-source">
+              <p>Мы живем в среде, где много шума, скорости, сравнений и внешних требований. В этом потоке человеку часто нужен не большой жест, а маленькая точка возвращения: предмет, касание, цвет, привычное движение руки, короткое напоминание о себе.</p>
+              <p>Украшение может стать таким якорем. Не потому, что оно обладает властью над человеком, а потому что человек сам связывает с ним состояние: спокойствие, опору, заботу, ясность, близость, благодарность, начало нового этапа.</p>
+              <p>Для нас в этом и есть сила ПРАНЫ: не заменить внутреннюю работу, а бережно напоминать о ней в обычной жизни.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Без эзотерического шума</h3>
+            <div class="copy-source">
+              <p>Нам близка глубина, но не близок пафос. Мы не хотим превращать ПРАНУ в эзотерическую лавку, где каждое изделие обещает защиту, исцеление или быстрые перемены.</p>
+              <p>Мы выбираем другой язык: спокойный, честный, человеческий. Камень может быть символом. Цвет может быть поддержкой. Украшение может быть знаком. Но главный смысл всегда рождается не в предмете, а в человеке, который его выбирает.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Возвращение к моменту</h3>
+            <div class="copy-source">
+              <p>Носить украшение — это простое действие. Но в нем может появиться момент внимания: поправить браслет, почувствовать камни на коже, вспомнить, почему выбрал именно их, сделать выдох, вернуться из автоматического режима в настоящее.</p>
+              <p>Мы не называем это сложной практикой. Это маленькая привычка быть ближе к себе. Именно такие маленькие действия часто меняют качество дня.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Сайт как пространство бренда</h3>
+            <div class="copy-source">
+              <p>Сайт нужен нам не только для удобной покупки. Он нужен как место, где ПРАНА может раскрыться шире: через коллекции по состояниям, истории о камнях, подарочные сценарии, журнал, заметки, практики, ответы на вопросы и более близкий диалог с людьми.</p>
+              <p>На маркетплейсе бренд часто сжат до карточки товара. На сайте мы можем выстроить полный путь: от первого отклика до выбора украшения, от выбора подарка до личной истории, от покупки до возвращения к нам уже не только за вещью, но и за состоянием.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Куда мы движемся</h3>
+            <div class="copy-source">
+              <p>Сейчас ПРАНА — это прежде всего украшения из натуральных камней и команда, которая собирает вокруг них язык, визуальную систему и опыт выбора. Но мы смотрим дальше.</p>
+              <p>Со временем мы хотим развивать журнал, подборки, практики, письма, материалы о внимании к себе, телу, дыханию, состояниям и личному росту. Не как отдельный шумный проект, а как естественное продолжение бренда, который начался с украшений и постепенно становится пространством.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Что мы не хотим терять</h3>
+            <div class="copy-source">
+              <p>Рост бренда важен, но не любой ценой. Мы не хотим стать просто магазином с красивой упаковкой. Не хотим говорить с людьми как с аудиторией, которую нужно постоянно прогревать и торопить. Не хотим прятать живое происхождение ПРАНЫ за искусственной безупречностью.</p>
+              <p>Нам важно сохранить то, с чего все началось: руки, камни, честность, участие, внимание к состоянию человека и ощущение, что за брендом стоят реальные люди.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Формула ПРАНЫ</h3>
+            <div class="copy-source quote">
+              <p>ПРАНА — это украшения из натуральных камней, состояния и намерения, спокойный язык, тактильная красота и путь к себе без эзотерического шума.</p>
+              <p>Мы создаем не идеальную картинку недосягаемого бренда, а живое пространство, в котором человек может выбрать украшение, почувствовать отклик и забрать с собой маленькое напоминание о важном.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Короткая версия для верхнего блока страницы</h3>
+            <div class="copy-source quote">
+              <p>Философия ПРАНЫ — возвращать человека к себе через простые предметы, натуральные материалы и спокойный выбор. Мы не обещаем магии и не говорим сверху. Мы создаем украшения, которые могут стать личным якорем состояния: напоминанием о спокойствии, опоре, мягкости, ясности, тепле или новом этапе.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip copy-source">
+          <span class="small-label">CTA для страницы</span>
+          <h3>Начать с того, что откликается</h3>
+          <p>Выберите не просто украшение, а состояние, которое хочется носить ближе к себе.</p>
+          <p><strong>Кнопки:</strong> Выбрать по состоянию · Читать журнал · Смотреть коллекции</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME PAGE · ADDITION -->
+    <section class="page" id="home" data-page-title="Главная страница">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Дополнение · главная страница</p>
+          <h2>Главная страница</h2>
+          <div class="lead copy-source" data-copy-id="home-hero">
+            <p>Главная ПРАНЫ должна не только показывать товары, но и помогать человеку узнать свое состояние, выбрать понятный путь и почувствовать характер бренда.</p>
+            <p>Ниже — готовые тексты для уже собранной структуры: первого экрана, быстрых сценариев выбора, товарных подборок, состояний, подарков, истории бренда, отзывов, преимуществ, журнала, подписки и подвала.</p>
+          </div>
+        </div>
+        <div class="image-slot">
+          <div class="image-note"><strong>Место для фото:</strong> крупный спокойный кадр с человеком и украшением в естественном свете. Важно оставить воздух под заголовок и кнопки. Смысл — «не витрина, а момент возвращения к себе».</div>
+        </div>
+      </div>
+
+      <div class="content page-copy-root">
+        <div class="page-tools">
+          <strong>Копирование текста страницы</strong>
+          <button class="copy-btn" data-copy-page="home">Скопировать весь текст страницы</button>
+        </div>
+
+        <div class="grid">
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Первый экран</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Украшения из натуральных камней</p>
+              <p><strong>Заголовок:</strong> Ты здесь не случайно</p>
+              <p><strong>Текст:</strong> Иногда достаточно остановиться на мгновение и спросить себя: чего мне хочется прямо сейчас? Спокойствия, опоры, ясности, мягкости, тепла — или просто вещи, которая отзывается без объяснений.</p>
+              <p><strong>Кнопки:</strong> Следовать за желанием · Идти за идеей</p>
+              <p><strong>Подпись под кнопками:</strong> Ручная сборка · натуральные камни · каждое украшение немного отличается</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Следовать за желанием</h3>
+            <div class="copy-source">
+              <p><strong>Короткое пояснение:</strong> Когда сначала замечаешь цвет, форму или камень — и просто хочешь рассмотреть ближе.</p>
+              <p><strong>Кнопка:</strong> Смотреть украшения</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Идти за идеей</h3>
+            <div class="copy-source">
+              <p><strong>Короткое пояснение:</strong> Когда ищешь украшение с личным смыслом — для своего состояния, нового этапа или важного человека.</p>
+              <p><strong>Кнопка:</strong> Выбрать по смыслу</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Быстрый выбор</h3>
+            <div class="copy-source">
+              <p><strong>Заголовок блока:</strong> С чего хочется начать?</p>
+              <p><strong>Подводка:</strong> Можно не знать точное название камня или модель. Выберите путь, который сейчас ближе.</p>
+              <ul>
+                <li><strong>Для себя.</strong> Украшение, которое легко впишется в каждый день и будет напоминать о важном. <strong>Кнопка:</strong> Выбрать для себя.</li>
+                <li><strong>На подарок.</strong> Подборки по человеку, поводу и бюджету — чтобы сказать больше без лишних слов. <strong>Кнопка:</strong> Подобрать подарок.</li>
+                <li><strong>По камню.</strong> Гранат, аметист, кварц, яшма и другие натуральные камни — с понятным описанием цвета и особенностей. <strong>Кнопка:</strong> Смотреть все камни.</li>
+                <li><strong>По состоянию.</strong> Спокойствие, опора, ясность, забота, близость или свет — начните с того, что хочется поддержать. <strong>Кнопка:</strong> Выбрать состояние.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Товарная витрина</h3>
+            <div class="copy-source">
+              <p><strong>Заголовок:</strong> Выберите украшение</p>
+              <p><strong>Подводка:</strong> То, что легко носить каждый день, дарить с личным смыслом и выбирать по внутреннему отклику.</p>
+              <p><strong>Вкладки:</strong> В подарок · Бестселлеры · Новинки</p>
+              <p><strong>Кнопка под подборкой:</strong> Смотреть все украшения</p>
+              <p><strong>Если в подборке пока нет товаров:</strong> Здесь скоро появятся новые украшения. А пока можно посмотреть весь каталог или выбрать изделие по состоянию.</p>
+              <p><strong>Кнопки пустого состояния:</strong> Перейти в каталог · Выбрать по состоянию</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Категории украшений</h3>
+            <div class="copy-source">
+              <p><strong>Заголовок:</strong> Найти свою форму</p>
+              <p><strong>Браслеты:</strong> Украшения, которые остаются в поле зрения и мягко возвращают внимание к себе.</p>
+              <p><strong>Бусы:</strong> Натуральные камни ближе к сердцу — для спокойного акцента или заметного образа.</p>
+              <p><strong>Серьги:</strong> Легкие детали, которые добавляют цвет, свет и завершенность.</p>
+              <p><strong>Кнопки:</strong> Смотреть браслеты · Смотреть бусы · Смотреть серьги</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Коротко о ПРАНЕ</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Украшения с личным смыслом</p>
+              <p><strong>Заголовок:</strong> Не обещаем магии. Оставляем место для вашего смысла.</p>
+              <p>ПРАНА — это украшения из натуральных камней, собранные вручную и без эзотерического шума. Мы верим, что цвет, фактура и прикосновение могут стать простым напоминанием о состоянии, которое хочется сохранить рядом.</p>
+              <p>Главный смысл рождается не в камне, а в человеке, который его выбирает.</p>
+              <p><strong>Кнопка:</strong> Познакомиться с ПРАНОЙ</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Выбор по состоянию</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Начните с себя</p>
+              <p><strong>Заголовок:</strong> Что хочется поддержать сегодня?</p>
+              <p><strong>Подводка:</strong> Состояние не нужно заслуживать или объяснять. Иногда достаточно назвать то, чего сейчас не хватает, и выбрать маленькое напоминание об этом.</p>
+              <ul>
+                <li><strong>Спокойствие.</strong> Когда хочется замедлиться, выдохнуть и вернуть себе внутреннюю тишину.</li>
+                <li><strong>Опора.</strong> Когда важно почувствовать устойчивость и помнить, на что можно опереться внутри себя.</li>
+                <li><strong>Ясность.</strong> Когда хочется собрать мысли, отделить главное от лишнего и сделать следующий шаг.</li>
+                <li><strong>Забота.</strong> Когда нужно меньше требовать от себя и добавить в день бережности и принятия.</li>
+                <li><strong>Близость.</strong> Когда особенно важны тепло, благодарность и ощущение живой связи.</li>
+                <li><strong>Свет.</strong> Когда хочется обновления, легкости и тихого движения навстречу новому.</li>
+              </ul>
+              <p><strong>Кнопка на каждой карточке:</strong> Смотреть украшения</p>
+              <p><strong>Общая кнопка:</strong> Все состояния</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Подарочный сценарий</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Подарок с личным смыслом</p>
+              <p><strong>Заголовок:</strong> Иногда украшение говорит точнее слов</p>
+              <p>Выберите подарок по человеку, поводу, состоянию или бюджету. Мы бережно упакуем заказ, а вам останется добавить несколько личных слов.</p>
+              <p><strong>Кнопки:</strong> Подобрать подарок · Смотреть подарочную упаковку</p>
+              <p><strong>Короткая подпись:</strong> Если сомневаетесь, напишите нам — поможем выбрать спокойно и без спешки.</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>О натуральных камнях</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Живой материал</p>
+              <p><strong>Заголовок:</strong> Красота, которая не обязана быть одинаковой</p>
+              <p>Натуральные камни отличаются оттенком, рисунком и прозрачностью. Небольшие включения и переходы цвета — не дефект, а часть материала и причина, по которой каждое украшение получается своим.</p>
+              <p>Мы рассказываем о камнях без магических обещаний: показываем их внешний характер, особенности и то, какие личные ассоциации они могут поддержать.</p>
+              <p><strong>Кнопка:</strong> Узнать о камнях</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Как выбрать украшение</h3>
+            <div class="copy-source">
+              <p><strong>Заголовок:</strong> Выбор может быть простым</p>
+              <ol>
+                <li><strong>Заметьте.</strong> Что привлекло первым: цвет, форма, камень или название состояния?</li>
+                <li><strong>Примерьте мысленно.</strong> Представьте украшение в своем обычном дне, а не только в особом образе.</li>
+                <li><strong>Проверьте детали.</strong> Посмотрите размер, материалы, застежку и рекомендации по уходу.</li>
+                <li><strong>Оставьте свой смысл.</strong> Не ищите единственно правильную трактовку — выбирайте то, что откликается именно вам.</li>
+              </ol>
+              <p><strong>Кнопки:</strong> Перейти в каталог · Как определить размер</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Отзывы</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Личные истории</p>
+              <p><strong>Заголовок:</strong> Что украшения ПРАНЫ значат для вас</p>
+              <p><strong>Подводка:</strong> У каждого украшения продолжается своя история — в повседневных образах, подарках, важных встречах и тихих личных моментах.</p>
+              <p><strong>Кнопка:</strong> Читать все отзывы</p>
+              <p><strong>Важно для публикации:</strong> использовать только реальные отзывы покупателей, сохранять живую речь и не добавлять от имени клиента обещания о лечебных или магических свойствах камней.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Преимущества и сервис</h3>
+            <div class="copy-source">
+              <ul>
+                <li><strong>Ручная сборка.</strong> Каждое украшение проходит через руки нашей команды перед отправкой.</li>
+                <li><strong>Бесплатная доставка.</strong> Доступные способы и условия доставки будут показаны при оформлении заказа.</li>
+                <li><strong>Обмен или возврат.</strong> Если украшение не подошло, поможем оформить обмен или возврат по правилам магазина.</li>
+                <li><strong>Безопасная оплата.</strong> Оплачивайте заказ удобным способом на защищенной странице.</li>
+                <li><strong>Помощь с выбором.</strong> Подскажем по размеру, камням, сочетаниям и подарочному сценарию.</li>
+              </ul>
+              <p><strong>Ссылка:</strong> Подробнее о доставке и оплате</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Журнал</h3>
+            <div class="copy-source">
+              <p><strong>Надзаголовок:</strong> Журнал ПРАНЫ</p>
+              <p><strong>Заголовок:</strong> О камнях, состояниях и внимании к себе</p>
+              <p>Короткие материалы, к которым можно вернуться: как выбирать украшения, ухаживать за натуральными камнями, замечать свое состояние и создавать маленькие личные ритуалы без сложных правил.</p>
+              <p><strong>Кнопка:</strong> Читать журнал</p>
+              <p><strong>Названия первых карточек:</strong> Как выбрать украшение по состоянию · Натуральный камень: почему каждое изделие отличается · Украшение как личный якорь в обычном дне</p>
+            </div>
+          </article>
+
+          <article class="block">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Подписка</h3>
+            <div class="copy-source">
+              <p><strong>Заголовок:</strong> Письма, к которым хочется возвращаться</p>
+              <p>Новые коллекции, истории о камнях, идеи подарков и спокойные заметки о внимании к себе. Без ежедневного шума.</p>
+              <p><strong>Бонус:</strong> Подпишитесь и получите скидку 10% на первый заказ.</p>
+              <p><strong>Поле:</strong> Ваш email</p>
+              <p><strong>Кнопка:</strong> Подписаться</p>
+              <p><strong>Юридическая подпись:</strong> Нажимая кнопку, вы соглашаетесь на обработку персональных данных и получение рассылки. Отписаться можно в любой момент.</p>
+              <p><strong>После отправки:</strong> Спасибо. Первое письмо уже готовится — проверьте почту.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Текст для подвала</h3>
+            <div class="copy-source">
+              <p><strong>О бренде:</strong> ПРАНА — украшения из натуральных камней, собранные вручную и без эзотерического шума. Для красоты, личного смысла и состояний, которые хочется сохранить рядом.</p>
+              <p><strong>Раздел «Помощь»:</strong> Доставка и оплата · Обмен и возврат · Как определить размер · Уход за украшениями · Связаться с нами</p>
+              <p><strong>Раздел «ПРАНА»:</strong> О бренде · Наша команда · Наши ценности · Наша философия · Журнал</p>
+              <p><strong>Раздел «Выбрать»:</strong> Для себя · На подарок · По камню · По состоянию · Все украшения</p>
+              <p><strong>Короткая подпись:</strong> Если нужен совет, напишите нам — ответим по-человечески и поможем разобраться.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>SEO и служебные тексты</h3>
+            <div class="copy-source">
+              <p><strong>Title:</strong> ПРАНА — украшения из натуральных камней с личным смыслом</p>
+              <p><strong>Description:</strong> Браслеты, бусы и серьги из натуральных камней ручной сборки. Выбирайте украшения для себя и в подарок — по камню, форме или состоянию.</p>
+              <p><strong>H1:</strong> Ты здесь не случайно</p>
+              <p><strong>Open Graph title:</strong> ПРАНА — украшения, которые возвращают к себе</p>
+              <p><strong>Open Graph description:</strong> Натуральные камни, ручная сборка и спокойный выбор без магических обещаний.</p>
+              <p><strong>Текст ссылки на логотипе:</strong> ПРАНА — на главную</p>
+              <p><strong>Поиск, placeholder:</strong> Найти украшение, камень или состояние</p>
+              <p><strong>Корзина пуста:</strong> Здесь пока тихо. Выберите украшение, которое откликается, или начните с состояния.</p>
+              <p><strong>Кнопки пустой корзины:</strong> Смотреть украшения · Выбрать по состоянию</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Что заменить в текущем шаблоне главной</h3>
+            <div class="copy-source">
+              <ul>
+                <li>Удалить демонстрационные фразы «Добавьте заголовок», «Добавьте текст», «Текст на кнопке» и заполнить промоблоки текстами из сценариев «Коротко о ПРАНЕ», «Подарочный сценарий» и «О натуральных камнях».</li>
+                <li>Заменить нерелевантную бегущую строку про «умные устройства» на спокойную фразу бренда: «Натуральные камни · ручная сборка · личный смысл · выбор без спешки».</li>
+                <li>В блоке отзывов убрать «Добавьте текст отзыва» и показывать только подтвержденные отзывы покупателей.</li>
+                <li>Вместо «Вкладки коллекций» и «Добавьте краткое описание» использовать заголовок «Коллекции ПРАНЫ» и текст «Украшения, объединенные цветом, формой и состоянием».</li>
+                <li>В подвале заменить «Добавьте информацию о компании» готовым текстом о бренде из блока выше.</li>
+                <li>Не выводить товарные карточки с ценой 0 ₽. До заполнения цены скрывать такие товары из публичных подборок.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip copy-source">
+          <span class="small-label">Финальный CTA главной</span>
+          <h3>Начните с того, что откликается</h3>
+          <p>Не обязательно сразу знать камень, форму или точное название. Выберите состояние — или просто доверьтесь первому желанию.</p>
+          <p><strong>Кнопки:</strong> Выбрать по состоянию · Смотреть все украшения</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page" id="states" data-page-title="По состоянию">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Новая вкладка</p>
+          <h2>По состоянию</h2>
+          <div class="lead copy-source" data-copy-id="states-hero">
+            <p>Это структура раздела, где человек выбирает не камень и не тип украшения, а состояние, которое хочет поддержать: спокойствие, опору, ясность, заботу, близость или свет.</p>
+            <p>Каждая страница состояния должна работать как маленькое погружение: сначала настроение и образ, затем текст, камни, мягкие подсказки, и только потом коллекция с товарами.</p>
+          </div>
+        </div>
+        <div class="image-slot">
+          <div class="image-note"><strong>Место для фото:</strong> шесть небольших групп украшений или камней на светлом фоне. Каждая группа визуально отличается оттенком: спокойные голубые/сиреневые, темные заземляющие, холодные глубокие, розовые, теплые красно-оранжевые, светлые зеленые/солнечные.</div>
+        </div>
+      </div>
+
+      <div class="content page-copy-root">
+        <div class="page-tools">
+          <strong>Копирование структуры вкладки</strong>
+          <button class="copy-btn" data-copy-page="states">Скопировать всю структуру вкладки</button>
+        </div>
+
+        <div class="grid">
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Как должна работать вкладка</h3>
+            <div class="copy-source">
+              <ol>
+                <li><strong>В меню сайта добавить пункт:</strong> По состоянию.</li>
+                <li><strong>Пункт ведет на обзорную страницу:</strong> человек видит шесть карточек состояний и выбирает то, что ему сейчас ближе.</li>
+                <li><strong>Каждая карточка ведет на отдельную страницу состояния:</strong> Спокойствие, Опора, Ясность, Забота, Близость, Свет.</li>
+                <li><strong>На странице состояния:</strong> сначала погружение и смысл, затем камни, затем товарная сетка из коллекции с таким же названием.</li>
+                <li><strong>Товары не описывать вручную:</strong> на странице указывать только коллекцию. Конкретные карточки выводит блок «Список товаров».</li>
+                <li><strong>Тон текста:</strong> личный, атмосферный, спокойный, без медицинских и магических обещаний. Камни описывать как визуальный, символический и эмоциональный выбор.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Блоки Wonder для страницы состояния</h3>
+            <div class="copy-source">
+              <p>По логике темы Wonder для таких страниц лучше собрать не один длинный текст, а последовательность блоков, где каждый делает свою работу.</p>
+              <ul>
+                <li><strong>Изображение с наложенным текстом.</strong> Первый экран: название состояния, короткая фраза и визуальный образ, который сразу задает настроение.</li>
+                <li><strong>Текстовый блок.</strong> Главный погружающий текст: что это за состояние, когда оно откликается, почему к нему хочется вернуться.</li>
+                <li><strong>Иконки с описанием.</strong> Три короткие ситуации «когда это состояние может быть рядом»: не как диагноз, а как узнаваемые человеческие моменты.</li>
+                <li><strong>Медиасетка.</strong> Визуальные ассоциации: свет, фактура, жест, камни, ткань, руки, вода, тень. Это помогает странице дышать.</li>
+                <li><strong>Бегущая строка.</strong> Небольшая строка слов-настроений: не рекламная, а ритмическая, как дыхание страницы.</li>
+                <li><strong>Разворачивающиеся блоки.</strong> Камни состояния: каждый камень отдельной строкой, чтобы не перегружать страницу сразу.</li>
+                <li><strong>Список товаров.</strong> Вывести коллекцию с названием состояния: «Спокойствие», «Опора», «Ясность», «Забота», «Близость», «Свет».</li>
+                <li><strong>Вопросы и ответы.</strong> Снять сомнения: как выбрать, можно ли подарить, что делать, если откликаются два состояния.</li>
+                <li><strong>Рекомендуемые записи блога.</strong> Внизу связать состояние с журналом: уход за камнями, выбор подарка, как выбирать украшение по состоянию.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Обзорная страница «По состоянию»</h3>
+            <div class="copy-source">
+              <p><strong>URL:</strong> <code>/sostoyaniya</code> или <code>/collections/po-sostoyaniyu</code></p>
+              <p><strong>H1:</strong> Выберите украшение по состоянию</p>
+              <p><strong>Подводка:</strong> Иногда проще начать не с формы, камня или цвета, а с вопроса: что хочется поддержать сегодня?</p>
+              <p><strong>Первый экран:</strong> заголовок, короткое объяснение идеи, спокойное фото/коллаж и кнопка «Смотреть состояния».</p>
+              <p><strong>Основной блок:</strong> шесть карточек состояний. В каждой карточке: название, короткий смысл, камни, кнопка «Перейти».</p>
+              <ul>
+                <li><strong>Спокойствие.</strong> Состояние тишины и покоя. Аквамарин, Аметист, Лунный камень.</li>
+                <li><strong>Опора.</strong> Состояние фокуса. Гематит, Тигровый глаз, Черный агат, Черный турмалин.</li>
+                <li><strong>Ясность.</strong> Собрать мысли и увидеть главное. Иолит, Лабрадорит.</li>
+                <li><strong>Забота.</strong> Состояние бережности. Родонит, Розовый кварц.</li>
+                <li><strong>Близость.</strong> Состояние живой связи. Гранат, Сердолик.</li>
+                <li><strong>Свет.</strong> Состояние обновления. Нефрит, Цитрин, зеленая и изумрудная яшма.</li>
+              </ul>
+              <p><strong>Нижний блок:</strong> короткое пояснение «Почему мы распределяем по камням»: все изделия из одного камня идут в одно состояние, чтобы выбор был понятным и не запутывал человека.</p>
+              <p><strong>CTA:</strong> Не знаете, с чего начать? Выберите то слово, которое откликается первым.</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Шаблон страницы одного состояния</h3>
+            <div class="copy-source">
+              <p><strong>URL-шаблон:</strong> <code>/sostoyaniya/[state-slug]</code></p>
+              <p><strong>Хлебные крошки:</strong> Главная / По состоянию / [Название состояния]</p>
+              <ol>
+                <li><strong>Изображение с наложенным текстом.</strong> H1: [Название состояния]. Подзаголовок: [смысл состояния]. Фраза-ключ, которая сразу включает эмоцию.</li>
+                <li><strong>Текстовый блок.</strong> Подробный атмосферный текст на 2-4 абзаца.</li>
+                <li><strong>Иконки с описанием.</strong> Три состояния-ситуации: «когда это может откликнуться».</li>
+                <li><strong>Медиасетка.</strong> 3-5 визуальных подсказок для фото и mood-сцен.</li>
+                <li><strong>Бегущая строка.</strong> Слова-настроения для ритма страницы.</li>
+                <li><strong>Разворачивающиеся блоки.</strong> Камни состояния с коротким объяснением.</li>
+                <li><strong>Список товаров.</strong> Вывести коллекцию, название которой совпадает с названием страницы.</li>
+                <li><strong>Вопросы и ответы.</strong> 2-3 вопроса, которые помогают человеку выбрать без давления.</li>
+                <li><strong>Рекомендуемые записи блога.</strong> 2-3 материала, если они есть или будут добавлены позже.</li>
+              </ol>
+              <p><strong>Важно:</strong> не писать «камень лечит», «снимает тревогу», «привлекает любовь» как факт. Лучше: «ассоциируется», «напоминает», «поддерживает образ», «может стать личным напоминанием».</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Спокойствие</h3>
+            <ul class="state-meta">
+              <li>тишина и покой</li>
+              <li>коллекция «Спокойствие»</li>
+              <li>URL: /sostoyaniya/spokoystvie</li>
+            </ul>
+            <button class="copy-btn secondary html-copy-btn" data-copy-text-html>Копировать текстовый блок</button>
+            <div class="copy-source">
+              <p><strong>Hero / изображение с наложенным текстом:</strong> Спокойствие. Состояние тишины и покоя. Когда хочется выдохнуть, замедлиться и снова услышать себя.</p>
+              <p><strong>Текстовый блок:</strong> Спокойствие начинается не там, где исчезает весь шум. Оно появляется раньше: в моменте, когда вы перестаете спорить с днем и позволяете себе сделать паузу. Не решать сразу. Не отвечать немедленно. Не быть собранной для всех вокруг.</p>
+              <p>Это состояние похоже на тихую воду у берега. В ней еще есть движение, но оно уже не сбивает. Мысли становятся мягче, дыхание ровнее, тело вспоминает, что ему не обязательно быть в напряжении каждую минуту. Украшение в этом состоянии не должно «успокаивать» за человека. Оно может быть личным знаком: я могу вернуться к себе медленно.</p>
+              <p>Спокойствие выбирают, когда хочется меньше внешнего давления и больше внутреннего пространства. Когда нужен не яркий акцент, а тихое присутствие рядом.</p>
+              <p><strong>Иконки с описанием:</strong></p>
+              <ul>
+                <li><strong>После шумного дня.</strong> Когда хочется снять с себя скорость и вернуться в ровный ритм.</li>
+                <li><strong>Перед важным разговором.</strong> Когда важно говорить мягко, ясно и без внутренней суеты.</li>
+                <li><strong>Для вечернего настроения.</strong> Когда украшение становится напоминанием о тишине, а не о задаче.</li>
+              </ul>
+              <p><strong>Медиасетка:</strong> вода у окна, светлая ткань, рука с браслетом на чашке, рассеянный вечерний свет, крупный план камней без резких теней.</p>
+              <p><strong>Бегущая строка:</strong> выдох · тишина · вода · мягкий свет · ровное дыхание · пауза · спокойствие</p>
+              <p><strong>Камни:</strong> Аквамарин — водная мягкость и ясная коммуникация. Аметист — образ ночного покоя и мягкого замедления. Лунный камень — эмоциональное равновесие, интуитивность и тихая цикличность.</p>
+              <p><strong>Список товаров:</strong> вывести коллекцию «Спокойствие».</p>
+              <p><strong>FAQ:</strong> Если откликается спокойствие и ясность одновременно, начните со спокойствия, когда нужно выдохнуть; с ясности, когда уже есть силы смотреть на решение.</p>
+              <p><strong>SEO title:</strong> Спокойствие — украшения из натуральных камней PRANA</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Опора</h3>
+            <ul class="state-meta">
+              <li>фокус и устойчивость</li>
+              <li>коллекция «Опора»</li>
+              <li>URL: /sostoyaniya/opora</li>
+            </ul>
+            <button class="copy-btn secondary html-copy-btn" data-copy-text-html>Копировать текстовый блок</button>
+            <div class="copy-source">
+              <p><strong>Hero / изображение с наложенным текстом:</strong> Опора. Состояние фокуса. Когда нужно почувствовать землю под ногами и не потерять свое направление.</p>
+              <p><strong>Текстовый блок:</strong> Опора не всегда выглядит как сила. Иногда она очень тихая: просто способность не рассыпаться, когда вокруг много решений, голосов и ожиданий. Это состояние не про жесткость и не про броню. Скорее про внутренний стержень, который не требует доказывать, что он есть.</p>
+              <p>В опоре появляется ощущение: я здесь, я могу выбрать следующий шаг, мне не нужно хвататься за все сразу. Внимание собирается ближе к телу, к фактам, к тому, что действительно важно. Украшение в этом состоянии может быть знаком границы: не все нужно впускать, не на все нужно отвечать, не все нужно нести.</p>
+              <p>Опора подходит для дней, когда хочется собранности без напряжения. Для рабочих решений, поездок, важных встреч и моментов, когда нужно не ускориться, а устойчиво остаться на своем месте.</p>
+              <p><strong>Иконки с описанием:</strong></p>
+              <ul>
+                <li><strong>Перед днем решений.</strong> Когда важно держать фокус и не расплываться в чужих ожиданиях.</li>
+                <li><strong>Когда нужно вернуться в тело.</strong> Почувствовать руки, стопы, дыхание, реальность момента.</li>
+                <li><strong>Когда нужны границы.</strong> Мягко, но ясно отделить свое от лишнего.</li>
+              </ul>
+              <p><strong>Медиасетка:</strong> темные камни на светлой поверхности, тень от руки, плотная ткань, контраст металла и камня, вертикальный кадр с устойчивой композицией.</p>
+              <p><strong>Бегущая строка:</strong> центр · границы · фокус · устойчивость · земля · шаг · опора</p>
+              <p><strong>Камни:</strong> Гематит — собранность, практичность и ясность действия. Тигровый глаз — уверенность, направление и устойчивый импульс. Черный агат — образ основания и эмоциональной стабильности. Черный турмалин — граница, заземление и возвращение внимания к себе.</p>
+              <p><strong>Список товаров:</strong> вывести коллекцию «Опора».</p>
+              <p><strong>FAQ:</strong> Если хочется опоры, но страшно выбрать слишком «тяжелое» украшение, начните с того камня, чей цвет кажется спокойным, а не строгим.</p>
+              <p><strong>SEO title:</strong> Опора — украшения для фокуса из натуральных камней PRANA</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Ясность</h3>
+            <ul class="state-meta">
+              <li>увидеть главное</li>
+              <li>коллекция «Ясность»</li>
+              <li>URL: /sostoyaniya/yasnost</li>
+            </ul>
+            <button class="copy-btn secondary html-copy-btn" data-copy-text-html>Копировать текстовый блок</button>
+            <div class="copy-source">
+              <p><strong>Hero / изображение с наложенным текстом:</strong> Ясность. Собрать мысли и увидеть главное. Когда внутри становится тише, и из тумана проступает следующий шаг.</p>
+              <p><strong>Текстовый блок:</strong> Ясность редко приходит как громкий ответ. Чаще она появляется как тонкая линия: вот это важно, а это можно отпустить. Не потому что все стало простым, а потому что взгляд перестал метаться между десятком вариантов.</p>
+              <p>Это состояние для моментов, когда хочется различить свое желание среди шума. Когда мысли накопились слоями, а тело уже устало выбирать. Ясность не подгоняет. Она освещает ровно столько, сколько нужно, чтобы сделать следующий честный шаг.</p>
+              <p>Украшение здесь может работать как маленький ориентир. Не как инструкция, а как напоминание: можно смотреть глубже, можно не спешить с выводами, можно доверять тому, что постепенно становится очевидным.</p>
+              <p><strong>Иконки с описанием:</strong></p>
+              <ul>
+                <li><strong>Когда слишком много вариантов.</strong> Нужно не больше информации, а спокойнее видеть главное.</li>
+                <li><strong>Перед новым этапом.</strong> Когда хочется идти не на автомате, а с внутренним согласием.</li>
+                <li><strong>Для честного разговора с собой.</strong> Без давления, без чужих сценариев, без спешки.</li>
+              </ul>
+              <p><strong>Медиасетка:</strong> холодный свет, отражение в стекле, глубокие синие и серые оттенки, камень на раскрытой ладони, минималистичный кадр с воздухом.</p>
+              <p><strong>Бегущая строка:</strong> ориентир · глубина · взгляд · выбор · тишина мысли · главное · ясность</p>
+              <p><strong>Камни:</strong> Иолит — образ внутреннего ориентира, навигации и ясности выбора. Лабрадорит — способность увидеть слой глубже, различить скрытое и не бояться внутренней перемены.</p>
+              <p><strong>Список товаров:</strong> вывести коллекцию «Ясность».</p>
+              <p><strong>FAQ:</strong> Если не получается выбрать состояние, начните с вопроса: мне сейчас нужно успокоиться, собраться или увидеть направление? Ясность — про направление.</p>
+              <p><strong>SEO title:</strong> Ясность — украшения из иолита и лабрадорита PRANA</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Забота</h3>
+            <ul class="state-meta">
+              <li>бережность и принятие</li>
+              <li>коллекция «Забота»</li>
+              <li>URL: /sostoyaniya/zabota</li>
+            </ul>
+            <button class="copy-btn secondary html-copy-btn" data-copy-text-html>Копировать текстовый блок</button>
+            <div class="copy-source">
+              <p><strong>Hero / изображение с наложенным текстом:</strong> Забота. Состояние бережности. Когда хочется быть к себе мягче, чем обычно.</p>
+              <p><strong>Текстовый блок:</strong> Забота начинается с простого разрешения: мне можно не быть идеальной прямо сейчас. Можно устать. Можно не знать, как правильно. Можно выбрать не строгость, а бережность, даже если день требует обратного.</p>
+              <p>Это состояние не про слабость. Забота часто требует больше внутренней честности, чем привычная собранность. Она просит заметить, где вы слишком долго держались, где говорили с собой резче, чем сказали бы близкому человеку, где пора не подталкивать, а поддержать.</p>
+              <p>Украшение в этом состоянии может стать тихим жестом к себе. Небольшим напоминанием на запястье, у лица или рядом с сердцем: я могу быть на своей стороне. Не когда все получится, а уже сейчас.</p>
+              <p><strong>Иконки с описанием:</strong></p>
+              <ul>
+                <li><strong>Когда много самокритики.</strong> Хочется заменить внутренний нажим на более бережный голос.</li>
+                <li><strong>После эмоционального дня.</strong> Когда нужно не анализировать, а мягко восстановиться.</li>
+                <li><strong>В подарок с поддержкой.</strong> Когда хочется сказать: «я рядом» без лишних объяснений.</li>
+              </ul>
+              <p><strong>Медиасетка:</strong> розовый кварц на ткани, рука на сердце, мягкая упаковка, теплый дневной свет, детали открытки или записки.</p>
+              <p><strong>Бегущая строка:</strong> бережность · принятие · мягкий голос · поддержка · сердце · нежность · забота</p>
+              <p><strong>Камни:</strong> Родонит — образ эмоциональной поддержки, самопринятия и бережного восстановления. Розовый кварц — любовь, мягкость, сердечность и теплое отношение к себе.</p>
+              <p><strong>Список товаров:</strong> вывести коллекцию «Забота».</p>
+              <p><strong>FAQ:</strong> Забота хорошо подходит для подарка, если хочется не «пожелать успеха», а передать ощущение поддержки и принятия.</p>
+              <p><strong>SEO title:</strong> Забота — украшения из родонита и розового кварца PRANA</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Близость</h3>
+            <ul class="state-meta">
+              <li>живая связь</li>
+              <li>коллекция «Близость»</li>
+              <li>URL: /sostoyaniya/blizost</li>
+            </ul>
+            <button class="copy-btn secondary html-copy-btn" data-copy-text-html>Копировать текстовый блок</button>
+            <div class="copy-source">
+              <p><strong>Hero / изображение с наложенным текстом:</strong> Близость. Состояние живой связи. Когда важны тепло, присутствие и то, что невозможно сказать случайно.</p>
+              <p><strong>Текстовый блок:</strong> Близость не всегда громкая. Иногда она в коротком взгляде, в чашке, поставленной рядом, в сообщении без повода, в украшении, которое выбирают не «по случаю», а по чувству. Это состояние про живую связь — с другим человеком, с моментом, с собственной способностью чувствовать глубоко.</p>
+              <p>В близости есть тепло, но нет спешки. Есть притяжение, но нет необходимости доказывать. Она может быть романтичной, семейной, дружеской, благодарной. Иногда это подарок. Иногда — вещь для себя, чтобы помнить: я не отделена от мира, я могу быть в контакте.</p>
+              <p>Украшение здесь становится не просто деталью образа, а знаком отношения. Не обещанием и не символом навсегда, а точным жестом: мне важно то, что между нами есть.</p>
+              <p><strong>Иконки с описанием:</strong></p>
+              <ul>
+                <li><strong>Для подарка близкому человеку.</strong> Когда хочется передать чувство без громких слов.</li>
+                <li><strong>Для особого вечера.</strong> Когда важны не блеск и эффект, а настроение присутствия.</li>
+                <li><strong>Для благодарности.</strong> Когда украшение становится маленьким «я помню».</li>
+              </ul>
+              <p><strong>Медиасетка:</strong> гранат в полутени, теплый свет, две руки в кадре, украшение рядом с письмом, глубокие красные и оранжевые оттенки.</p>
+              <p><strong>Бегущая строка:</strong> рядом · тепло · взгляд · благодарность · прикосновение · живое · близость</p>
+              <p><strong>Камни:</strong> Гранат — глубина чувства, преданность, эмоциональная насыщенность и телесное тепло связи. Сердолик — живая радость, импульс, теплый контакт и ощущение открытости.</p>
+              <p><strong>Список товаров:</strong> вывести коллекцию «Близость».</p>
+              <p><strong>FAQ:</strong> Если выбираете подарок и не знаете размер или форму, начните с состояния: близость говорит о смысле подарка раньше, чем о модели.</p>
+              <p><strong>SEO title:</strong> Близость — украшения из граната и сердолика PRANA</p>
+            </div>
+          </article>
+
+          <article class="block wide">
+            <button class="copy-btn secondary" data-copy-block>Копировать блок</button>
+            <h3>Свет</h3>
+            <ul class="state-meta">
+              <li>обновление и рост</li>
+              <li>коллекция «Свет»</li>
+              <li>URL: /sostoyaniya/svet</li>
+            </ul>
+            <button class="copy-btn secondary html-copy-btn" data-copy-text-html>Копировать текстовый блок</button>
+            <div class="copy-source">
+              <p><strong>Hero / изображение с наложенным текстом:</strong> Свет. Состояние обновления. Когда хочется мягко выйти навстречу новому и не торопить себя.</p>
+              <p><strong>Текстовый блок:</strong> Свет не всегда ослепительный. Иногда он появляется как утро после тяжелой недели: еще тихо, еще не все понятно, но уже есть воздух. Можно открыть окно. Можно начать с малого. Можно не становиться другим человеком, а просто сделать следующий день чуть живее.</p>
+              <p>Это состояние про обновление без рывка. Про рост, который не требует громких обещаний. Про свежесть, возвращение сил и желание снова смотреть вперед. Свет не отменяет усталость, но напоминает: внутри есть место, куда может войти новое.</p>
+              <p>Украшение в этом состоянии может быть знаком начала. Не большого, торжественного, идеального, а настоящего: сегодня я выбираю немного больше ясности, воздуха, цвета и движения.</p>
+              <p><strong>Иконки с описанием:</strong></p>
+              <ul>
+                <li><strong>Для нового этапа.</strong> Когда хочется отметить начало без громкого ритуала.</li>
+                <li><strong>Когда нужны свежесть и воздух.</strong> Не «перезагрузка», а мягкое возвращение сил.</li>
+                <li><strong>Для светлого подарка.</strong> Когда хочется пожелать роста, гармонии и спокойной радости.</li>
+              </ul>
+              <p><strong>Медиасетка:</strong> зеленые камни на светлом фоне, солнечный блик, белая ткань, растение рядом с украшением, кадры с большим количеством воздуха.</p>
+              <p><strong>Бегущая строка:</strong> утро · рост · свежесть · воздух · новый лист · мягкое начало · свет</p>
+              <p><strong>Камни:</strong> Нефрит — гармония, рост и спокойная чистота. Цитрин — солнечность, оптимизм и образ теплого обновления. Зеленая и изумрудная яшма — природная свежесть, восстановление и энергия роста.</p>
+              <p><strong>Список товаров:</strong> вывести коллекцию «Свет».</p>
+              <p><strong>FAQ:</strong> Свет можно выбирать не только «на радость», но и на спокойный переход: когда новый этап еще не оформился, но уже хочется дать ему место.</p>
+              <p><strong>SEO title:</strong> Свет — украшения для состояния обновления PRANA</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip copy-source">
+          <span class="small-label">Финальная структура</span>
+          <h3>Итоговый путь пользователя</h3>
+          <p>Главная или меню → По состоянию → выбор одного из шести состояний → погружение в состояние → камни → коллекция с таким же названием → соседние состояния или журнал.</p>
+          <p><strong>Главное правило:</strong> страница состояния создает эмоциональный контекст, а блок «Список товаров» просто выводит актуальную коллекцию.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="copied" id="copied">Текст скопирован</div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const pages = document.querySelectorAll('.page');
+    const copied = document.getElementById('copied');
+
+    function showCopied(message = 'Текст скопирован') {
+      copied.textContent = message;
+      copied.classList.add('show');
+      clearTimeout(window.__copiedTimer);
+      window.__copiedTimer = setTimeout(() => copied.classList.remove('show'), 1600);
+    }
+
+    function cleanText(text) {
+      return text
+        .replace(/\n{3,}/g, '\n\n')
+        .replace(/[ \t]+\n/g, '\n')
+        .trim();
+    }
+
+    function textFromElement(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('button, .image-note, .page-tools, .copy-btn, script, style').forEach(node => node.remove());
+      return cleanText(clone.innerText);
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function htmlFromTextBlock(block) {
+      const source = block.querySelector('.copy-source');
+      if (!source) return '';
+
+      const htmlParts = [];
+      let isCapturing = false;
+
+      Array.from(source.children).forEach(node => {
+        if (node.tagName !== 'P') {
+          return;
+        }
+
+        const firstElement = node.firstElementChild;
+        const label = firstElement && firstElement.tagName === 'STRONG'
+          ? firstElement.textContent.trim()
+          : '';
+
+        if (!isCapturing && label.startsWith('Текстовый блок')) {
+          const clone = node.cloneNode(true);
+          const strong = clone.querySelector('strong');
+          if (strong) strong.remove();
+          const text = cleanText(clone.textContent);
+          if (text) htmlParts.push(`<p>${escapeHtml(text)}</p>`);
+          isCapturing = true;
+          return;
+        }
+
+        if (!isCapturing) {
+          return;
+        }
+
+        if (label.endsWith(':')) {
+          isCapturing = false;
+          return;
+        }
+
+        const text = cleanText(node.textContent);
+        if (text) htmlParts.push(`<p>${escapeHtml(text)}</p>`);
+      });
+
+      return htmlParts.join('\n');
+    }
+
+    async function copyText(text, message = 'Текст скопирован') {
+      const ready = cleanText(text);
+      try {
+        await navigator.clipboard.writeText(ready);
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = ready;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showCopied(message);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.target;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        pages.forEach(page => page.classList.toggle('active', page.id === target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('[data-copy-block]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const block = btn.closest('.block, .cta-strip');
+        copyText(textFromElement(block));
+      });
+    });
+
+    document.querySelectorAll('[data-copy-text-html]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const block = btn.closest('.block');
+        const html = htmlFromTextBlock(block);
+        copyText(html, 'HTML текстового блока скопирован');
+      });
+    });
+
+    document.querySelectorAll('[data-copy-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pageId = btn.dataset.copyPage;
+        const page = document.getElementById(pageId);
+        copyText(textFromElement(page));
+      });
+    });
+  </script>
+</body>
+</html>
